@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Grade 2 Unit 2 : In the kitchen</title>
+<style>
+  :root{
+    --bg-sky-top:#BFE6F5;
+    --bg-sky-bottom:#FFF3D6;
+    --green-deep:#2C5530;
+    --green-mid:#4C8C3F;
+    --green-light:#7FC15C;
+    --green-pale:#E4F5DC;
+    --trunk:#8A5A32;
+    --trunk-dark:#6B4423;
+    --red:#C8283C;
+    --black:#20201E;
+    --white:#FFFFFF;
+    --gold:#FFC94A;
+    --card:#FFFFFF;
+    --ink:#2E2A22;
+    --shadow: 0 10px 24px rgba(60,40,10,0.18);
+    --shadow-sm: 0 4px 10px rgba(60,40,10,0.14);
+    --radius: 26px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  body{
+    font-family:'Trebuchet MS','Arial Rounded MT Bold','Arial',sans-serif;
+    background:linear-gradient(180deg,var(--bg-sky-top) 0%, var(--bg-sky-bottom) 65%, #F3E3B8 100%);
+    color:var(--ink);
+    min-height:100vh;
+    overflow-x:hidden;
+    direction:rtl;
+  }
+  .en{ direction:ltr; unicode-bidi:isolate; display:inline-block; }
+  #app{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:14px;
+  }
+  .screen{ width:100%; max-width:760px; display:none; flex-direction:column; align-items:center; gap:14px; animation:fadeIn .5s ease; }
+  .screen.active{ display:flex; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:22px;
+    width:100%;
+    border:4px solid var(--green-light);
+  }
+
+  h1.en, h2.en, h3.en{ margin:0 0 6px 0; color:var(--green-deep); }
+  h1.en{ font-size:1.9rem; text-align:center; }
+  h2.en{ font-size:1.35rem; text-align:center; }
+  p.en{ font-size:1.05rem; line-height:1.5; margin:4px 0; }
+
+  .stripe{
+    height:8px; width:100%; border-radius:8px; margin:6px 0 14px 0;
+    background:linear-gradient(90deg,var(--black) 0 20%, var(--white) 20% 40%, var(--red) 40% 60%, var(--green-mid) 60% 80%, var(--gold) 80% 100%);
+    opacity:0.85;
+  }
+
+  /* ---------- Scene (bird + tree) ---------- */
+  .scene{
+    width:100%;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    gap:6px;
+    padding:8px 0 0 0;
+  }
+  .bird-wrap{ width:130px; flex-shrink:0; }
+  .tree-wrap{ width:170px; flex-shrink:0; }
+  .bird-wrap svg, .tree-wrap svg{ width:100%; height:auto; display:block; }
+
+  .speech-bubble{
+    position:relative;
+    background:var(--white);
+    border:3px solid var(--green-mid);
+    border-radius:20px;
+    padding:10px 16px;
+    max-width:220px;
+    text-align:center;
+    font-size:0.98rem;
+    font-weight:bold;
+    color:var(--green-deep);
+    box-shadow:var(--shadow-sm);
+    margin-bottom:4px;
+  }
+  .speech-bubble:after{
+    content:"";
+    position:absolute;
+    bottom:-14px; left:50%; transform:translateX(-50%);
+    border-width:14px 10px 0 10px;
+    border-style:solid;
+    border-color:var(--white) transparent transparent transparent;
+    filter:drop-shadow(0 2px 0 var(--green-mid));
+  }
+  .bird-column{ display:flex; flex-direction:column; align-items:center; }
+
+  @keyframes birdBob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+  .bird-idle{ animation:birdBob 2.6s ease-in-out infinite; }
+  @keyframes birdCelebrate{ 0%,100%{transform:rotate(0deg) translateY(0);} 25%{transform:rotate(-6deg) translateY(-8px);} 75%{transform:rotate(6deg) translateY(-8px);} }
+  .bird-celebrate{ animation:birdCelebrate .6s ease-in-out 2; }
+  @keyframes birdShake{ 0%,100%{transform:translateX(0);} 25%{transform:translateX(-5px);} 75%{transform:translateX(5px);} }
+  .bird-encourage{ animation:birdShake .4s ease-in-out 2; }
+
+  @keyframes leafPop{ 0%{transform:scale(0);} 70%{transform:scale(1.15);} 100%{transform:scale(1);} }
+  .grow-pop{ animation:leafPop .5s ease-out; transform-origin:center; }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    font-family:inherit;
+    font-size:1.05rem;
+    font-weight:bold;
+    border:none;
+    border-radius:18px;
+    padding:14px 22px;
+    cursor:pointer;
+    box-shadow:var(--shadow-sm);
+    transition:transform .12s ease, box-shadow .12s ease;
+    color:var(--white);
+    background:linear-gradient(180deg,var(--green-light),var(--green-mid));
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn:active{ transform:translateY(1px) scale(.98); }
+  .btn.secondary{ background:linear-gradient(180deg,#FFE29A,var(--gold)); color:var(--ink); }
+  .btn.red{ background:linear-gradient(180deg,#E6566B,var(--red)); }
+  .btn.small{ font-size:0.85rem; padding:8px 14px; border-radius:14px; }
+  .btn:disabled{ opacity:0.5; cursor:not-allowed; transform:none; }
+
+  input.en{
+    font-family:inherit; font-size:1.1rem; padding:12px 16px; border-radius:16px;
+    border:3px solid var(--green-light); width:100%; max-width:340px; text-align:center;
+    outline:none;
+  }
+  input.en:focus{ border-color:var(--green-deep); }
+  .spelling-input{
+    width:min(340px,90vw);
+    font-size:1.35rem !important;
+    font-weight:bold;
+    letter-spacing:1px;
+  }
+  @media (max-width:480px){
+    .spelling-input{ font-size:1.2rem !important; }
+  }
+
+  /* ---------- Options grid ---------- */
+  .options-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(120px,1fr));
+    gap:14px;
+    width:100%;
+    margin-top:10px;
+  }
+  .option-card{
+    background:var(--green-pale);
+    border:3px solid var(--green-light);
+    border-radius:18px;
+    padding:14px 8px;
+    text-align:center;
+    cursor:pointer;
+    transition:transform .12s ease, background .2s ease, border-color .2s ease;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+  }
+  .option-card:hover{ transform:translateY(-3px); }
+  .option-card .icon{ font-size:2.4rem; line-height:1; }
+  .option-card .label{ font-weight:bold; color:var(--green-deep); font-size:1rem; }
+  .option-card.correct{ background:#D8F5D0; border-color:var(--green-deep); }
+  .option-card.wrong{ background:#FBD9DD; border-color:var(--red); }
+
+  .letter-row{ display:flex; align-items:center; justify-content:center; gap:6px; font-size:2rem; font-weight:bold; color:var(--green-deep); margin:10px 0; flex-wrap:wrap; }
+  .blank-box{ display:inline-flex; align-items:center; justify-content:center; width:46px; height:56px; border:3px dashed var(--green-mid); border-radius:10px; background:var(--green-pale); font-size:1.6rem; }
+  .letter-options{ display:flex; gap:12px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+  .letter-btn{
+    font-family:inherit; font-size:1.6rem; font-weight:bold; width:64px; height:64px;
+    border-radius:16px; border:3px solid var(--green-light); background:var(--white); color:var(--green-deep);
+    cursor:pointer; box-shadow:var(--shadow-sm);
+  }
+  .letter-btn:hover{ transform:translateY(-2px); }
+  .letter-btn.correct{ background:#D8F5D0; border-color:var(--green-deep); }
+  .letter-btn.wrong{ background:#FBD9DD; border-color:var(--red); }
+
+  .feedback{ min-height:28px; font-weight:bold; font-size:1.05rem; text-align:center; }
+  .feedback.good{ color:var(--green-deep); }
+  .feedback.bad{ color:var(--red); }
+
+  /* ---------- Progress ---------- */
+  .progress-wrap{ width:100%; display:flex; flex-direction:column; align-items:center; gap:6px; margin-bottom:4px; }
+  .progress-track{ display:flex; gap:6px; }
+  .progress-dot{
+    width:30px; height:30px; border-radius:50%; background:var(--white); border:3px solid var(--green-light);
+    display:flex; align-items:center; justify-content:center; font-size:0.95rem;
+  }
+  .progress-dot.filled{ background:var(--green-mid); border-color:var(--green-deep); }
+  .progress-label{ font-size:0.95rem; font-weight:bold; color:var(--green-deep); }
+
+  .score-badge{
+    position:fixed; top:10px; left:10px; background:var(--white); border:3px solid var(--gold);
+    border-radius:16px; padding:6px 12px; font-weight:bold; color:var(--green-deep); box-shadow:var(--shadow-sm);
+    font-size:0.9rem; z-index:5;
+  }
+
+  .footer-note{ font-size:0.8rem; color:#7a7362; text-align:center; margin-top:6px; }
+  .sound-toggle{
+    position:fixed; top:10px; right:10px; background:var(--white); border:3px solid var(--green-light);
+    border-radius:16px; padding:6px 10px; cursor:pointer; font-size:0.9rem; font-weight:bold; z-index:5; box-shadow:var(--shadow-sm);
+  }
+
+  .leaderboard{ width:100%; border-collapse:collapse; margin-top:10px; }
+  .leaderboard th, .leaderboard td{ padding:8px 10px; text-align:center; border-bottom:2px solid var(--green-pale); font-size:0.95rem; }
+  .leaderboard th{ color:var(--green-deep); }
+  .leaderboard tr:first-child td{ font-weight:bold; color:var(--gold); background:#FFF7E0; }
+
+  .reset-area{ margin-top:18px; text-align:center; }
+  .reset-btn{ font-size:0.7rem; opacity:0.55; background:#ddd; color:#444; border-radius:10px; padding:5px 10px; border:none; cursor:pointer; }
+
+  .vocab-list{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:8px; }
+  .vocab-chip{ background:var(--green-pale); border:2px solid var(--green-light); border-radius:14px; padding:6px 12px; font-weight:bold; color:var(--green-deep); }
+
+  @media (max-width:480px){
+    .bird-wrap{ width:100px; }
+    .tree-wrap{ width:130px; }
+    h1.en{ font-size:1.5rem; }
+    .option-card .icon{ font-size:2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="sound-toggle en" id="soundToggle">🔊 sound on/off</div>
+<div class="score-badge en" id="scoreBadge" style="display:none;">score: <span id="liveScore">0</span></div>
+
+<div id="app">
+
+  <!-- ===================== OPENING SCREEN ===================== -->
+  <div class="screen active" id="screen-opening">
+    <div class="card">
+      <h1 class="en">Grade 2 Unit 2 : In the kitchen</h1>
+      <div class="stripe"></div>
+      <p class="en" style="text-align:center;">English for Palestine – grade 2</p>
+      <div class="scene">
+        <div class="bird-column">
+          <div class="speech-bubble en" id="openingBubble">Let's help the olive tree grow!</div>
+          <div class="bird-wrap" id="birdOpening"></div>
+        </div>
+        <div class="tree-wrap" id="treeOpening"></div>
+      </div>
+      <p class="en" style="text-align:center;"><b>help the olive tree grow!</b></p>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:6px;">
+        <label class="en" for="playerNameInput" style="font-weight:bold;">player name</label>
+        <input class="en" type="text" id="playerNameInput" placeholder="type your name" maxlength="20">
+        <div class="feedback bad en" id="openingError"></div>
+        <button class="btn en" id="startBtn">start the game</button>
+        <p class="en footer-note"><b>one player, one try!</b></p>
+      </div>
+      <div class="stripe"></div>
+      <p class="en footer-note">designer / teacher: rula salhab &nbsp;•&nbsp; year: 2026 &nbsp;•&nbsp; Licensed under CC BY 4.0</p>
+      <div class="reset-area">
+        <button class="reset-btn en" id="teacherResetBtn">reset results (teacher only)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== LEVEL TEMPLATE SCREENS ===================== -->
+  <div class="screen" id="screen-level">
+    <div class="card">
+      <div class="progress-wrap">
+        <div class="progress-track" id="progressTrack"></div>
+        <div class="progress-label en" id="progressLabel">growth: 0 / 6</div>
+      </div>
+      <div class="scene">
+        <div class="bird-column">
+          <div class="speech-bubble en" id="levelBubble">Let's help the olive tree grow!</div>
+          <div class="bird-wrap" id="birdLevel"></div>
+        </div>
+        <div class="tree-wrap" id="treeLevel"></div>
+      </div>
+      <h2 class="en" id="levelTitle">level 1</h2>
+      <div id="levelQuestionArea"></div>
+      <div class="feedback en" id="levelFeedback"></div>
+    </div>
+  </div>
+
+  <!-- ===================== QUESTION 7 (favorite food) ===================== -->
+  <div class="screen" id="screen-q7">
+    <div class="card">
+      <div class="scene">
+        <div class="bird-column">
+          <div class="speech-bubble en" id="q7Bubble">one more question! (no points)</div>
+          <div class="bird-wrap" id="birdQ7"></div>
+        </div>
+        <div class="tree-wrap" id="treeQ7"></div>
+      </div>
+      <h2 class="en">what is your favorite food?</h2>
+      <div class="options-grid" id="q7Options"></div>
+      <div class="feedback good en" id="q7Feedback"></div>
+    </div>
+  </div>
+
+  <!-- ===================== RESULTS SCREEN ===================== -->
+  <div class="screen" id="screen-results">
+    <div class="card">
+      <div class="scene">
+        <div class="bird-column">
+          <div class="speech-bubble en">you helped the olive tree grow!</div>
+          <div class="bird-wrap" id="birdResults"></div>
+        </div>
+        <div class="tree-wrap" id="treeResults"></div>
+      </div>
+      <h1 class="en" style="font-size:1.4rem;">you helped the olive tree grow! 🌿</h1>
+      <div class="stripe"></div>
+      <p class="en" style="text-align:center;">
+        <b class="en" id="resultsName"></b><br>
+        final score: <b class="en" id="resultsScore"></b> / 100<br>
+        correct answers: <span class="en" id="resultsCorrect"></span> &nbsp;•&nbsp;
+        incorrect answers: <span class="en" id="resultsIncorrect"></span><br>
+        favorite food: <span class="en" id="resultsFavFood"></span>
+      </p>
+      <h3 class="en" style="text-align:center;">you learned these food words:</h3>
+      <div class="vocab-list en">
+        <span class="vocab-chip">rice</span>
+        <span class="vocab-chip">chicken</span>
+        <span class="vocab-chip">meat</span>
+        <span class="vocab-chip">kunafah</span>
+        <span class="vocab-chip">fish</span>
+        <span class="vocab-chip">salad</span>
+      </div>
+      <p class="en" style="text-align:center; font-weight:bold; margin-top:10px;">great work!</p>
+
+      <h3 class="en" style="text-align:center; margin-top:16px;">players and scores</h3>
+      <table class="leaderboard en" id="leaderboardTable">
+        <thead><tr><th>#</th><th>name</th><th>score</th></tr></thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+
+      <div style="display:flex; justify-content:center; margin-top:16px;">
+        <button class="btn secondary en" id="playAgainBtn">play again</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================
+   GAME STATE
+   ========================================================= */
+const VOCAB = {
+  rice:   { icon:"🍚" },
+  chicken:{ icon:"🍗" },
+  meat:   { icon:"🥩" },
+  kunafah:{ icon:"🥮" },
+  fish:   { icon:"🐟" },
+  salad:  { icon:"🥗" }
+};
+const ALL_FOOD_WORDS = Object.keys(VOCAB);
+
+const LEVEL_POINTS = [10,15,15,15,20,25]; // total 100
+const RETRY_RATIO = 0.6; // reduced points if correct only after a mistake
+
+let gameState = {
+  playerName:"",
+  currentLevelIndex:0, // 0..5 for levels 1..6, then 6 = question7, 7 = results
+  score:0,
+  correctAnswers:0,
+  incorrectAnswers:0,
+  growthStage:0, // 0..6
+  favoriteFood:"",
+  levelDone:new Array(6).fill(false),
+  soundOn:true
+};
+
+/* =========================================================
+   AUDIO (simple WebAudio beeps, no external files)
+   ========================================================= */
+let audioCtx = null;
+function ensureAudio(){
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ audioCtx=null; }
+  }
+}
+function playTone(freq, duration, type){
+  if(!gameState.soundOn) return;
+  ensureAudio();
+  if(!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type || "sine";
+  osc.frequency.value = freq;
+  gain.gain.value = 0.08;
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start();
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+  osc.stop(audioCtx.currentTime + duration);
+}
+function soundCorrect(){ playTone(660,0.15,"triangle"); setTimeout(()=>playTone(880,0.18,"triangle"),120); }
+function soundWrong(){ playTone(220,0.25,"sawtooth"); }
+function soundGrow(){ playTone(520,0.2,"sine"); }
+function soundCelebrate(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,0.22,"triangle"), i*140)); }
+
+document.getElementById("soundToggle").addEventListener("click", ()=>{
+  gameState.soundOn = !gameState.soundOn;
+  document.getElementById("soundToggle").textContent = gameState.soundOn ? "🔊 sound on/off" : "🔇 sound on/off";
+});
+
+/* =========================================================
+   BIRD SVG (same design everywhere, only expression changes)
+   ========================================================= */
+function birdSVG(state){
+  // state: 'idle' | 'happy' | 'celebrate' | 'encourage'
+  let mouth, cheeks='', eyeShape='';
+  if(state==='celebrate'){
+    mouth = `<path d="M78 118 Q92 132 106 118" stroke="#5A3212" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    eyeShape = `<circle cx="80" cy="96" r="9" fill="#20201E"/><circle cx="108" cy="96" r="9" fill="#20201E"/><circle cx="83" cy="93" r="3" fill="#fff"/><circle cx="111" cy="93" r="3" fill="#fff"/>`;
+    cheeks = `<circle cx="66" cy="112" r="7" fill="#FF9F9F" opacity="0.7"/><circle cx="122" cy="112" r="7" fill="#FF9F9F" opacity="0.7"/>`;
+  } else if(state==='encourage'){
+    mouth = `<path d="M82 122 Q92 118 102 122" stroke="#5A3212" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    eyeShape = `<ellipse cx="80" cy="98" rx="8" ry="6" fill="#20201E"/><ellipse cx="108" cy="98" rx="8" ry="6" fill="#20201E"/>`;
+  } else if(state==='happy'){
+    mouth = `<path d="M80 118 Q92 128 104 118" stroke="#5A3212" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    eyeShape = `<circle cx="80" cy="96" r="8" fill="#20201E"/><circle cx="108" cy="96" r="8" fill="#20201E"/><circle cx="83" cy="93" r="2.6" fill="#fff"/><circle cx="111" cy="93" r="2.6" fill="#fff"/>`;
+    cheeks = `<circle cx="66" cy="112" r="6" fill="#FF9F9F" opacity="0.6"/><circle cx="122" cy="112" r="6" fill="#FF9F9F" opacity="0.6"/>`;
+  } else { // idle
+    mouth = `<path d="M84 120 Q92 124 100 120" stroke="#5A3212" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    eyeShape = `<circle cx="80" cy="96" r="8" fill="#20201E"/><circle cx="108" cy="96" r="8" fill="#20201E"/><circle cx="83" cy="93" r="2.6" fill="#fff"/><circle cx="111" cy="93" r="2.6" fill="#fff"/>`;
+  }
+
+  return `
+  <svg viewBox="0 0 188 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- shadow -->
+    <ellipse cx="94" cy="190" rx="46" ry="8" fill="#000" opacity="0.12"/>
+    <!-- tail -->
+    <path d="M138 132 Q170 128 168 108 Q150 118 138 132Z" fill="#3E8E4F"/>
+    <!-- body -->
+    <ellipse cx="94" cy="130" rx="52" ry="46" fill="#59B85D"/>
+    <ellipse cx="94" cy="142" rx="34" ry="26" fill="#EAF7E4"/>
+    <!-- wing -->
+    <path d="M56 118 Q40 138 58 160 Q78 150 74 122 Q66 116 56 118Z" fill="#3E8E4F"/>
+    <!-- head -->
+    <circle cx="94" cy="96" r="46" fill="#6BC96E"/>
+    <!-- keffiyeh (scarf) -->
+    <path d="M52 108 Q94 132 136 108 L142 128 Q94 156 46 128 Z" fill="#FFFFFF"/>
+    <path d="M52 108 Q94 132 136 108 L142 128 Q94 156 46 128 Z" fill="url(#keffiyehPattern)" opacity="0.95"/>
+    <path d="M60 118 L52 140 M80 128 L74 150 M108 128 L114 150 M128 118 L136 140" stroke="#C8283C" stroke-width="3" stroke-linecap="round"/>
+    <path d="M94 132 L86 154 M94 132 L102 154" stroke="#20201E" stroke-width="3" stroke-linecap="round"/>
+    <!-- cheeks/eyes/mouth -->
+    ${cheeks}
+    ${eyeShape}
+    <!-- beak -->
+    <path d="M94 104 L112 112 L94 118 Z" fill="#FFB238"/>
+    <!-- feather tuft -->
+    <path d="M78 52 Q84 30 96 48 Q104 28 112 50" stroke="#3E8E4F" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <defs>
+      <pattern id="keffiyehPattern" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+        <rect width="14" height="14" fill="#FFFFFF"/>
+        <path d="M0 7 L7 0 L14 7 L7 14 Z" fill="#20201E" opacity="0.55"/>
+      </pattern>
+    </defs>
+  </svg>`;
+}
+
+function renderBird(containerId, state, animClass){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = birdSVG(state);
+  el.className = "bird-wrap " + (animClass || "bird-idle");
+}
+
+/* =========================================================
+   OLIVE TREE SVG (6 growth stages, same style throughout)
+   ========================================================= */
+function treeSVG(stage){
+  // stage 0..6 (0 = nothing planted yet / same as seed, 6 = full tree)
+  stage = Math.max(0, Math.min(6, stage));
+
+  const soil = `<ellipse cx="100" cy="188" rx="70" ry="14" fill="#8A5A32"/><ellipse cx="100" cy="184" rx="70" ry="10" fill="#A9723F"/>`;
+  const sun = `<circle cx="160" cy="30" r="20" fill="#FFC94A" opacity="0.9"/>`;
+
+  if(stage<=1){
+    // seed
+    return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${sun}${soil}
+      <ellipse cx="100" cy="176" rx="10" ry="7" fill="#6B4423"/>
+    </svg>`;
+  }
+  if(stage===2){
+    // sprout
+    return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${sun}${soil}
+      <path d="M100 178 Q98 160 100 150" stroke="#4C8C3F" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M100 154 Q88 148 82 156 Q92 160 100 154Z" fill="#7FC15C"/>
+      <path d="M100 150 Q112 144 118 152 Q106 156 100 150Z" fill="#7FC15C"/>
+    </svg>`;
+  }
+  if(stage===3){
+    // small plant with leaves
+    return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${sun}${soil}
+      <path d="M100 178 Q97 150 100 125" stroke="#6B4423" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="80" cy="140" rx="16" ry="9" fill="#7FC15C" transform="rotate(-25 80 140)"/>
+      <ellipse cx="120" cy="140" rx="16" ry="9" fill="#7FC15C" transform="rotate(25 120 140)"/>
+      <ellipse cx="82" cy="122" rx="15" ry="8" fill="#4C8C3F" transform="rotate(-20 82 122)"/>
+      <ellipse cx="118" cy="122" rx="15" ry="8" fill="#4C8C3F" transform="rotate(20 118 122)"/>
+      <ellipse cx="100" cy="112" rx="14" ry="8" fill="#7FC15C"/>
+    </svg>`;
+  }
+  if(stage===4){
+    // young tree, visible trunk
+    return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${sun}${soil}
+      <path d="M100 180 Q95 140 100 108" stroke="#8A5A32" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M100 140 Q80 132 74 118" stroke="#8A5A32" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M100 140 Q120 132 126 118" stroke="#8A5A32" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="34" fill="#4C8C3F"/>
+      <circle cx="72" cy="118" r="22" fill="#5FA950"/>
+      <circle cx="128" cy="118" r="22" fill="#5FA950"/>
+      <circle cx="100" cy="80" r="24" fill="#7FC15C"/>
+    </svg>`;
+  }
+  if(stage===5){
+    // fuller tree, small olives appearing
+    return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${sun}${soil}
+      <path d="M100 182 Q94 150 100 100" stroke="#8A5A32" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M100 150 Q74 140 64 120" stroke="#8A5A32" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M100 150 Q126 140 136 120" stroke="#8A5A32" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <circle cx="100" cy="90" r="42" fill="#4C8C3F"/>
+      <circle cx="62" cy="112" r="28" fill="#5FA950"/>
+      <circle cx="138" cy="112" r="28" fill="#5FA950"/>
+      <circle cx="100" cy="60" r="30" fill="#7FC15C"/>
+      <circle cx="80" cy="90" r="6" fill="#3D5C2F"/>
+      <circle cx="118" cy="98" r="6" fill="#3D5C2F"/>
+      <circle cx="100" cy="70" r="6" fill="#3D5C2F"/>
+      <circle cx="130" cy="80" r="6" fill="#3D5C2F"/>
+    </svg>`;
+  }
+  // stage 6 - full palestinian olive tree
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${sun}${soil}
+    <path d="M100 184 Q92 150 100 90" stroke="#8A5A32" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path d="M100 150 Q70 138 56 112" stroke="#8A5A32" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M100 150 Q130 138 144 112" stroke="#8A5A32" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="100" cy="78" r="50" fill="#3E7C3E"/>
+    <circle cx="52" cy="104" r="32" fill="#4C8C3F"/>
+    <circle cx="148" cy="104" r="32" fill="#4C8C3F"/>
+    <circle cx="100" cy="44" r="34" fill="#7FC15C"/>
+    <circle cx="70" cy="70" r="30" fill="#5FA950"/>
+    <circle cx="130" cy="70" r="30" fill="#5FA950"/>
+    <g fill="#3D5C2F">
+      <circle cx="68" cy="80" r="6"/><circle cx="92" cy="60" r="6"/><circle cx="118" cy="66" r="6"/>
+      <circle cx="140" cy="88" r="6"/><circle cx="76" cy="106" r="6"/><circle cx="106" cy="96" r="6"/>
+      <circle cx="130" cy="112" r="6"/><circle cx="60" cy="112" r="6"/>
+    </g>
+  </svg>`;
+}
+
+function renderTree(containerId, stage, animate){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = treeSVG(stage);
+  el.classList.remove("grow-pop");
+  if(animate){
+    void el.offsetWidth;
+    el.classList.add("grow-pop");
+  }
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* =========================================================
+   PLAYER STORAGE
+   ========================================================= */
+const STORAGE_KEY = "oliveTreeGame_players_v1";
+
+function loadPlayers(){
+  try{
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  }catch(e){ return []; }
+}
+function savePlayers(list){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+function playerAlreadyFinished(name){
+  const list = loadPlayers();
+  return list.some(p => p.name.trim().toLowerCase() === name.trim().toLowerCase());
+}
+function saveResult(){
+  const list = loadPlayers();
+  list.push({
+    name: gameState.playerName,
+    score: gameState.score,
+    correct: gameState.correctAnswers,
+    incorrect: gameState.incorrectAnswers,
+    favoriteFood: gameState.favoriteFood
+  });
+  savePlayers(list);
+}
+
+/* =========================================================
+   OPENING SCREEN LOGIC
+   ========================================================= */
+renderBird("birdOpening","idle","bird-idle");
+renderTree("treeOpening",0);
+
+document.getElementById("startBtn").addEventListener("click", ()=>{
+  const nameInput = document.getElementById("playerNameInput");
+  const name = nameInput.value.trim();
+  const errEl = document.getElementById("openingError");
+  errEl.textContent = "";
+  if(!name){
+    errEl.textContent = "please type your name!";
+    return;
+  }
+  if(playerAlreadyFinished(name)){
+    errEl.textContent = "you already finished the game!";
+    return;
+  }
+  ensureAudio();
+  gameState = {
+    playerName:name,
+    currentLevelIndex:0,
+    score:0,
+    correctAnswers:0,
+    incorrectAnswers:0,
+    growthStage:0,
+    favoriteFood:"",
+    levelDone:new Array(6).fill(false),
+    soundOn:gameState.soundOn
+  };
+  document.getElementById("scoreBadge").style.display="block";
+  updateLiveScore();
+  startLevel(0);
+});
+
+function updateLiveScore(){
+  document.getElementById("liveScore").textContent = gameState.score;
+}
+
+/* =========================================================
+   LEVEL DEFINITIONS
+   ========================================================= */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function pickDistractors(correctWord, count){
+  const pool = ALL_FOOD_WORDS.filter(w=>w!==correctWord);
+  return shuffle(pool).slice(0,count);
+}
+
+const LEVELS = [
+  // LEVEL 1 - food recognition (picture)
+  {
+    bubble:"which one is rice?",
+    title:"level 1: which food is it?",
+    build(container, onAnswer){
+      const target = "rice";
+      const options = shuffle([target, ...pickDistractors(target,3)]);
+      container.innerHTML = `<p class="en" style="text-align:center;">which one is <b>${target}</b>?</p><div class="options-grid" id="optsL1"></div>`;
+      const grid = document.getElementById("optsL1");
+      options.forEach(word=>{
+        const div = document.createElement("div");
+        div.className="option-card en";
+        div.innerHTML = `<div class="icon">${VOCAB[word].icon}</div><div class="label">${word}</div>`;
+        div.addEventListener("click", ()=>onAnswer(word===target, div, word));
+        grid.appendChild(div);
+      });
+    }
+  },
+  // LEVEL 2 - missing letter
+  {
+    bubble:"find the missing letter!",
+    title:"level 2: missing letter",
+    build(container, onAnswer){
+      const items = [
+        {word:"rice", display:"r _ c e", correct:"i", options:["i","a","o"]},
+        {word:"chicken", display:"ch _ cken", correct:"i", options:["i","e","u"]},
+        {word:"meat", display:"m _ at", correct:"e", options:["e","a","o"]},
+        {word:"fish", display:"f _ sh", correct:"i", options:["i","u","a"]},
+        {word:"salad", display:"s _ lad", correct:"a", options:["a","o","e"]}
+      ];
+      const item = items[Math.floor(Math.random()*items.length)];
+
+      // Rice: let the student type the whole word, so "rie" is rejected.
+      if(item.word === "rice"){
+        container.innerHTML = `
+          <p class="en" style="text-align:center;">complete the word:</p>
+          <div class="letter-row en">
+            <span>r</span><span class="blank-box">?</span><span>c</span><span>e</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px;">
+            <input class="en spelling-input" id="riceAnswer" type="text"
+              inputmode="text" autocomplete="off" autocapitalize="none"
+              spellcheck="false" maxlength="4" placeholder="type the word">
+            <button class="btn en" id="checkRiceBtn" type="button">check</button>
+          </div>`;
+        const input = document.getElementById("riceAnswer");
+        const btn = document.getElementById("checkRiceBtn");
+        const submitRice = ()=>{
+          const answer = input.value.trim().toLowerCase();
+          onAnswer(answer === "rice", btn, "rice");
+        };
+        btn.addEventListener("click", submitRice);
+        input.addEventListener("keydown", e=>{
+          if(e.key === "Enter") submitRice();
+        });
+        setTimeout(()=>input.focus(), 50);
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="letter-row en">
+          <span>${item.display.split(" ")[0]}</span>
+          <span class="blank-box">?</span>
+          <span>${item.display.split(" ").slice(-1)[0]}</span>
+        </div>
+        <div class="letter-options en" id="optsL2"></div>`;
+      const grid = document.getElementById("optsL2");
+      shuffle(item.options).forEach(letter=>{
+        const btn = document.createElement("button");
+        btn.className="letter-btn en";
+        btn.textContent=letter;
+        btn.addEventListener("click", ()=>onAnswer(letter===item.correct, btn, item.word));
+        grid.appendChild(btn);
+      });
+    }
+  },
+  // LEVEL 3 - original: "which food comes from animals?"
+  {
+    bubble:"choose food from animals!",
+    title:"level 3: food from animals",
+    build(container, onAnswer){
+      const animalFoods = ["chicken","meat","fish"];
+      const plantFoods = ["rice","salad","kunafah"];
+      const target = animalFoods[Math.floor(Math.random()*animalFoods.length)];
+      const others = shuffle(plantFoods).slice(0,2);
+      const options = shuffle([target, ...others]);
+      container.innerHTML = `<p class="en" style="text-align:center;">which food comes from an <b>animal</b>?</p><div class="options-grid" id="optsL3"></div>`;
+      const grid = document.getElementById("optsL3");
+      options.forEach(word=>{
+        const div = document.createElement("div");
+        div.className="option-card en";
+        div.innerHTML = `<div class="icon">${VOCAB[word].icon}</div><div class="label">${word}</div>`;
+        div.addEventListener("click", ()=>onAnswer(animalFoods.includes(word), div, word));
+        grid.appendChild(div);
+      });
+    }
+  },
+  // LEVEL 4 - original: Palestinian kitchen table, "find the ___"
+  {
+    bubble:"find the food on our kitchen table!",
+    title:"level 4: our Palestinian kitchen",
+    build(container, onAnswer){
+      const target = ALL_FOOD_WORDS[Math.floor(Math.random()*ALL_FOOD_WORDS.length)];
+      const options = shuffle([target, ...pickDistractors(target,3)]);
+      container.innerHTML = `
+        <p class="en" style="text-align:center;">🍽️ our kitchen table 🍽️</p>
+        <p class="en" style="text-align:center;">find the <b>${target}</b>!</p>
+        <div class="options-grid" id="optsL4"></div>`;
+      const grid = document.getElementById("optsL4");
+      options.forEach(word=>{
+        const div = document.createElement("div");
+        div.className="option-card en";
+        div.innerHTML = `<div class="icon">${VOCAB[word].icon}</div><div class="label">${word}</div>`;
+        div.addEventListener("click", ()=>onAnswer(word===target, div, word));
+        grid.appendChild(div);
+      });
+    }
+  },
+  // LEVEL 5 - word to picture matching
+  {
+    bubble:"match the word to the picture!",
+    title:"level 5: match the word",
+    build(container, onAnswer){
+      const target = ALL_FOOD_WORDS[Math.floor(Math.random()*ALL_FOOD_WORDS.length)];
+      const options = shuffle([target, ...pickDistractors(target,3)]);
+      container.innerHTML = `
+        <p class="en" style="text-align:center; font-size:1.4rem;"><b>${target}</b></p>
+        <p class="en" style="text-align:center;">choose the matching picture</p>
+        <div class="options-grid" id="optsL5"></div>`;
+      const grid = document.getElementById("optsL5");
+      options.forEach(word=>{
+        const div = document.createElement("div");
+        div.className="option-card en";
+        div.innerHTML = `<div class="icon">${VOCAB[word].icon}</div>`;
+        div.addEventListener("click", ()=>onAnswer(word===target, div, word));
+        grid.appendChild(div);
+      });
+    }
+  },
+  // LEVEL 6 - final review: true/false style with word+picture
+  {
+    bubble:"one more challenge!",
+    title:"level 6: final challenge",
+    build(container, onAnswer){
+      const word = ALL_FOOD_WORDS[Math.floor(Math.random()*ALL_FOOD_WORDS.length)];
+      const isTrueStatement = Math.random() < 0.5;
+      const shownWord = isTrueStatement ? word : ALL_FOOD_WORDS.filter(w=>w!==word)[Math.floor(Math.random()*5)];
+      container.innerHTML = `
+        <div style="text-align:center; font-size:3rem;">${VOCAB[word].icon}</div>
+        <p class="en" style="text-align:center; font-size:1.3rem;">this is <b>${shownWord}</b></p>
+        <p class="en" style="text-align:center;">true or false?</p>
+        <div class="options-grid" id="optsL6" style="max-width:320px; margin:0 auto;"></div>`;
+      const grid = document.getElementById("optsL6");
+      const answers = [
+        {label:"true ✅", value:true},
+        {label:"false ❌", value:false}
+      ];
+      const correctValue = (shownWord === word);
+      answers.forEach(a=>{
+        const div = document.createElement("div");
+        div.className="option-card en";
+        div.innerHTML = `<div class="label" style="font-size:1.2rem;">${a.label}</div>`;
+        div.addEventListener("click", ()=>onAnswer(a.value===correctValue, div, word));
+        grid.appendChild(div);
+      });
+    }
+  }
+];
+
+/* =========================================================
+   LEVEL FLOW
+   ========================================================= */
+let currentAttemptWrong = false;
+
+function updateProgressIndicator(){
+  const track = document.getElementById("progressTrack");
+  track.innerHTML = "";
+  for(let i=1;i<=6;i++){
+    const dot = document.createElement("div");
+    dot.className = "progress-dot" + (i<=gameState.growthStage ? " filled" : "");
+    dot.textContent = i<=gameState.growthStage ? "✓" : i;
+    track.appendChild(dot);
+  }
+  document.getElementById("progressLabel").textContent = "growth: " + gameState.growthStage + " / 6";
+}
+
+function startLevel(index){
+  gameState.currentLevelIndex = index;
+  currentAttemptWrong = false;
+  showScreen("screen-level");
+  const level = LEVELS[index];
+  document.getElementById("levelTitle").textContent = level.title;
+  document.getElementById("levelBubble").textContent = level.bubble;
+  document.getElementById("levelFeedback").textContent = "";
+  document.getElementById("levelFeedback").className = "feedback en";
+  renderBird("birdLevel","idle","bird-idle");
+  renderTree("treeLevel", gameState.growthStage);
+  updateProgressIndicator();
+
+  const container = document.getElementById("levelQuestionArea");
+  level.build(container, (isCorrect, clickedEl, word)=>handleAnswer(index, isCorrect, clickedEl, container));
+}
+
+function handleAnswer(levelIndex, isCorrect, clickedEl, container){
+  const feedbackEl = document.getElementById("levelFeedback");
+  // lock all option/letter buttons briefly to avoid double scoring
+  const clickable = container.querySelectorAll(".option-card, .letter-btn");
+  clickable.forEach(el=> el.style.pointerEvents = "none");
+
+  if(isCorrect){
+    clickedEl.classList.add("correct");
+    soundCorrect();
+    renderBird("birdLevel","celebrate","bird-celebrate");
+    feedbackEl.textContent = "great job! 🎉";
+    feedbackEl.className = "feedback good en";
+
+    if(!gameState.levelDone[levelIndex]){
+      const fullPoints = LEVEL_POINTS[levelIndex];
+      const earned = currentAttemptWrong ? Math.round(fullPoints * RETRY_RATIO) : fullPoints;
+      gameState.score += earned;
+      gameState.correctAnswers += 1;
+      gameState.levelDone[levelIndex] = true;
+      gameState.growthStage = levelIndex + 1;
+      updateLiveScore();
+    }
+
+    setTimeout(()=>{
+      renderTree("treeLevel", gameState.growthStage, true);
+      soundGrow();
+      updateProgressIndicator();
+    }, 350);
+
+    setTimeout(()=>{
+      if(levelIndex < LEVELS.length-1){
+        startLevel(levelIndex+1);
+      }else{
+        startQuestion7();
+      }
+    }, 1400);
+
+  } else {
+    clickedEl.classList.add("wrong");
+    soundWrong();
+    renderBird("birdLevel","encourage","bird-encourage");
+    feedbackEl.textContent = "try again! 😊";
+    feedbackEl.className = "feedback bad en";
+    if(!currentAttemptWrong){
+      currentAttemptWrong = true;
+      gameState.incorrectAnswers += 1;
+    }
+    setTimeout(()=>{
+      clickable.forEach(el=>{
+        el.style.pointerEvents = "auto";
+        el.classList.remove("wrong");
+      });
+      renderBird("birdLevel","idle","bird-idle");
+    }, 700);
+  }
+}
+
+/* =========================================================
+   QUESTION 7 - favorite food (unscored)
+   ========================================================= */
+function startQuestion7(){
+  showScreen("screen-q7");
+  renderBird("birdQ7","idle","bird-idle");
+  renderTree("treeQ7", gameState.growthStage);
+  document.getElementById("q7Feedback").textContent = "";
+  const grid = document.getElementById("q7Options");
+  grid.innerHTML = "";
+  ALL_FOOD_WORDS.forEach(word=>{
+    const div = document.createElement("div");
+    div.className="option-card en";
+    div.innerHTML = `<div class="icon">${VOCAB[word].icon}</div><div class="label">${word}</div>`;
+    div.addEventListener("click", ()=>{
+      grid.querySelectorAll(".option-card").forEach(o=>o.classList.remove("correct"));
+      div.classList.add("correct");
+      gameState.favoriteFood = word;
+      renderBird("birdQ7","celebrate","bird-celebrate");
+      soundCelebrate();
+      document.getElementById("q7Feedback").textContent = "yummy! great choice! 😊";
+      setTimeout(()=>{ finishGame(); }, 1200);
+    });
+    grid.appendChild(div);
+  });
+}
+
+/* =========================================================
+   RESULTS
+   ========================================================= */
+function finishGame(){
+  gameState.growthStage = 6;
+  saveResult();
+  showScreen("screen-results");
+  document.getElementById("scoreBadge").style.display="none";
+  renderBird("birdResults","celebrate","bird-celebrate");
+  renderTree("treeResults", 6, true);
+  soundCelebrate();
+
+  document.getElementById("resultsName").textContent = gameState.playerName;
+  document.getElementById("resultsScore").textContent = gameState.score;
+  document.getElementById("resultsCorrect").textContent = gameState.correctAnswers;
+  document.getElementById("resultsIncorrect").textContent = gameState.incorrectAnswers;
+  document.getElementById("resultsFavFood").textContent = gameState.favoriteFood + " " + VOCAB[gameState.favoriteFood].icon;
+
+  renderLeaderboard();
+}
+
+function renderLeaderboard(){
+  const list = loadPlayers().slice().sort((a,b)=>b.score-a.score);
+  const body = document.getElementById("leaderboardBody");
+  body.innerHTML = "";
+  list.forEach((p,i)=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${i+1}</td><td class="en">${escapeHtml(p.name)}</td><td>${p.score}</td>`;
+    body.appendChild(tr);
+  });
+}
+function escapeHtml(str){
+  const d = document.createElement("div");
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+document.getElementById("playAgainBtn").addEventListener("click", ()=>{
+  document.getElementById("playerNameInput").value = "";
+  document.getElementById("openingError").textContent = "";
+  renderBird("birdOpening","idle","bird-idle");
+  renderTree("treeOpening",0);
+  showScreen("screen-opening");
+});
+
+/* =========================================================
+   TEACHER RESET
+   ========================================================= */
+document.getElementById("teacherResetBtn").addEventListener("click", ()=>{
+  const ok = confirm("Reset ALL saved results? This cannot be undone.");
+  if(ok){
+    localStorage.removeItem(STORAGE_KEY);
+    alert("All results have been reset.");
+  }
+});
+</script>
+</body>
+</html>
